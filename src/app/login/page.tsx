@@ -1,10 +1,33 @@
+
 "use client";
 
 import { useState } from "react";
+import { supabase } from "../lib/supabase";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      setMessage(error.message);
+    } else {
+      window.location.href = "/";
+    }
+
+    setLoading(false);
+  }
 
   return (
     <main style={{
@@ -13,7 +36,8 @@ export default function LoginPage() {
       justifyContent: "center",
       alignItems: "center",
       background: "#f5f6fa",
-      fontFamily: "Arial"
+      fontFamily: "Arial",
+      padding: "20px"
     }}>
       <div style={{
         background: "white",
@@ -28,7 +52,7 @@ export default function LoginPage() {
 
         <h2 style={{ textAlign: "center" }}>Login</h2>
 
-        <form>
+        <form onSubmit={handleLogin}>
           <label>Email</label>
           <input
             type="email"
@@ -51,6 +75,7 @@ export default function LoginPage() {
 
           <button
             type="submit"
+            disabled={loading}
             style={{
               width: "100%",
               padding: "13px",
@@ -60,9 +85,11 @@ export default function LoginPage() {
               borderRadius: "6px"
             }}
           >
-            Login
+            {loading ? "Logging in..." : "Login"}
           </button>
         </form>
+
+        <p style={{ textAlign: "center" }}>{message}</p>
 
         <p style={{ textAlign: "center" }}>
           Don't have an account? <a href="/signup">Sign Up</a>
