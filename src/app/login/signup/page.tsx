@@ -1,12 +1,43 @@
+
 "use client";
 
 import { useState } from "react";
+import { supabase } from "../lib/supabase";
 
 export default function SignupPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("customer");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleSignup(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          role: role,
+        },
+      },
+    });
+
+    if (error) {
+      setMessage(error.message);
+    } else {
+      setMessage(
+        "Account created! Please check your email to confirm your account."
+      );
+    }
+
+    setLoading(false);
+  }
 
   return (
     <main style={{
@@ -31,11 +62,10 @@ export default function SignupPage() {
 
         <h2 style={{ textAlign: "center" }}>Create Account</h2>
 
-        <form>
+        <form onSubmit={handleSignup}>
           <label>Full Name</label>
           <input
             type="text"
-            placeholder="Enter your full name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -45,7 +75,6 @@ export default function SignupPage() {
           <label>Email</label>
           <input
             type="email"
-            placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -55,7 +84,6 @@ export default function SignupPage() {
           <label>Password</label>
           <input
             type="password"
-            placeholder="Create a password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             minLength={6}
@@ -75,6 +103,7 @@ export default function SignupPage() {
 
           <button
             type="submit"
+            disabled={loading}
             style={{
               width: "100%",
               padding: "13px",
@@ -84,9 +113,11 @@ export default function SignupPage() {
               borderRadius: "6px"
             }}
           >
-            Sign Up
+            {loading ? "Creating Account..." : "Sign Up"}
           </button>
         </form>
+
+        <p>{message}</p>
 
         <p style={{ textAlign: "center" }}>
           Already have an account? <a href="/login">Login</a>
