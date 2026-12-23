@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -25,6 +24,26 @@ export default function LoginPage() {
     } else {
       window.location.href = "/";
     }
+
+    setLoading(false);
+  }
+
+  async function handleForgotPassword() {
+    if (!email) {
+      setMessage("Please enter your email first.");
+      return;
+    }
+
+    setLoading(true);
+    setMessage("");
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: "https://zas-mart-marketplace.vercel.app/login",
+    });
+
+    setMessage(
+      error ? error.message : "Password reset link sent. Check your email."
+    );
 
     setLoading(false);
   }
@@ -88,6 +107,24 @@ export default function LoginPage() {
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
+
+        <p style={{ textAlign: "center" }}>
+          <button
+            type="button"
+            onClick={handleForgotPassword}
+            disabled={loading}
+            style={{
+              background: "none",
+              border: "none",
+              color: "#123c2c",
+              textDecoration: "underline",
+              cursor: "pointer",
+              marginTop: "15px"
+            }}
+          >
+            Forgot Password?
+          </button>
+        </p>
 
         <p style={{ textAlign: "center" }}>{message}</p>
 
