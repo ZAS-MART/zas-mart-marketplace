@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import PWARegister from "./pwa-register";
 
@@ -7,8 +7,14 @@ export const metadata: Metadata = {
   description: "বাংলাদেশ ও মালয়েশিয়ার ক্রেতা-বিক্রেতাদের অনলাইন মার্কেটপ্লেস।",
   applicationName: "ZAS MART",
   manifest: "/manifest.webmanifest",
-  themeColor: "#123c2c",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "ZAS MART" },
+  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#123c2c",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
