@@ -11,7 +11,7 @@ export default function LoginPage(){
     const {data,error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
     if(error){setMessage(error.message);setLoading(false);return;}
     const {data:profile}=await supabase.from("profiles").select("role").eq("id",data.user.id).maybeSingle();
-    window.location.href=profile?.role==="admin"?"/owner":profile?.role==="seller"?"/seller":"/customer";
+    window.location.href=profile?.role==="owner"?"/owner":profile?.role==="seller"?"/seller":"/customer";
   }
   async function handleForgotPassword(){
     if(!email.trim()){setMessage("আগে ইমেইল লিখুন।");return;}
