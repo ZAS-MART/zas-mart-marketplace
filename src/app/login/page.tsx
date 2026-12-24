@@ -3,135 +3,31 @@
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 
-export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setLoading(true);
-    setMessage("");
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (error) {
-      setMessage(error.message);
-    } else {
-      window.location.href = "/";
-    }
-
-    setLoading(false);
+export default function LoginPage(){
+  const [email,setEmail]=useState(""); const [password,setPassword]=useState("");
+  const [message,setMessage]=useState(""); const [loading,setLoading]=useState(false);
+  async function handleLogin(e:React.FormEvent<HTMLFormElement>){
+    e.preventDefault();setLoading(true);setMessage("");
+    const {data,error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
+    if(error){setMessage(error.message);setLoading(false);return;}
+    const {data:profile}=await supabase.from("profiles").select("role").eq("id",data.user.id).maybeSingle();
+    window.location.href=profile?.role==="admin"?"/owner":profile?.role==="seller"?"/seller":"/customer";
   }
-
-  async function handleForgotPassword() {
-    if (!email) {
-      setMessage("Please enter your email first.");
-      return;
-    }
-
-    setLoading(true);
-    setMessage("");
-
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: "https://zas-mart-marketplace.vercel.app/login",
-    });
-
-    setMessage(
-      error ? error.message : "Password reset link sent. Check your email."
-    );
-
-    setLoading(false);
+  async function handleForgotPassword(){
+    if(!email.trim()){setMessage("আগে ইমেইল লিখুন।");return;}
+    setLoading(true);setMessage("");
+    const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:"https://zas-mart-marketplace.vercel.app/login"});
+    setMessage(error?error.message:"পাসওয়ার্ড রিসেটের লিংক পাঠানো হয়েছে। ইমেইল দেখুন।");setLoading(false);
   }
-
-  return (
-    <main style={{
-      minHeight: "100vh",
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      background: "#f5f6fa",
-      fontFamily: "Arial",
-      padding: "20px"
-    }}>
-      <div style={{
-        background: "white",
-        padding: "30px",
-        borderRadius: "12px",
-        width: "90%",
-        maxWidth: "400px"
-      }}>
-        <h1 style={{ color: "#123c2c", textAlign: "center" }}>
-          ZAS MART
-        </h1>
-
-        <h2 style={{ textAlign: "center" }}>Login</h2>
-
-        <form onSubmit={handleLogin}>
-          <label>Email</label>
-          <input
-            type="email"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            style={{ width: "100%", padding: "12px", margin: "10px 0 20px" }}
-          />
-
-          <label>Password</label>
-          <input
-            type="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            style={{ width: "100%", padding: "12px", margin: "10px 0 20px" }}
-          />
-
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              width: "100%",
-              padding: "13px",
-              background: "#123c2c",
-              color: "white",
-              border: "none",
-              borderRadius: "6px"
-            }}
-          >
-            {loading ? "Logging in..." : "Login"}
-          </button>
-        </form>
-
-        <p style={{ textAlign: "center" }}>
-          <button
-            type="button"
-            onClick={handleForgotPassword}
-            disabled={loading}
-            style={{
-              background: "none",
-              border: "none",
-              color: "#123c2c",
-              textDecoration: "underline",
-              cursor: "pointer",
-              marginTop: "15px"
-            }}
-          >
-            Forgot Password?
-          </button>
-        </p>
-
-        <p style={{ textAlign: "center" }}>{message}</p>
-
-        <p style={{ textAlign: "center" }}>
-          Don't have an account? <a href="/signup">Sign Up</a>
-        </p>
-      </div>
-    </main>
-  );
+  return <main className="page-shell"><section className="panel" style={{maxWidth:440}}>
+    <a className="brand" href="/">ZAS MART</a><h1 style={{textAlign:"center"}}>লগইন</h1>
+    <form onSubmit={handleLogin}>
+      <label className="form-field"><span>ইমেইল</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="email"/></label>
+      <label className="form-field"><span>পাসওয়ার্ড</span><input type="password" value={password} onChange={e=>setPassword(e.target.value)} required autoComplete="current-password"/></label>
+      <button className="primary-button" style={{width:"100%",padding:14}} disabled={loading}>{loading?"অপেক্ষা করুন...":"লগইন"}</button>
+    </form>
+    <button className="text-link" style={{border:0,background:"none",padding:"14px 0",cursor:"pointer"}} onClick={handleForgotPassword} disabled={loading}>পাসওয়ার্ড ভুলে গেছেন?</button>
+    {message&&<p className="notice" role="status">{message}</p>}
+    <p className="muted">অ্যাকাউন্ট নেই? <a className="text-link" href="/signup">নিবন্ধন করুন</a></p>
+  </section></main>;
 }
