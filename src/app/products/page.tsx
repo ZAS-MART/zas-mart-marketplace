@@ -59,7 +59,7 @@ export default function ProductsPage() {
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
         <h1 style={{ color: "#123c2c" }}>ZAS MART</h1>
         <nav style={{ display: "flex", gap: 14 }}>
-          <a href="/">Home</a><a href="/login">Login</a><a href="/signup">Sign Up</a>
+          <a href="/">Home</a><a href="/cart">Cart</a><a href="/login">Login</a><a href="/signup">Sign Up</a>
         </nav>
       </header>
       <h2>Shop Products</h2>
