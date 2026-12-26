@@ -14,15 +14,16 @@ export default function LoginPage() {
     setLoading(true);
     setMessage("");
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
     if (error) {
       setMessage(error.message);
-    } else {
-      window.location.href = "/";
+    } else if (data.user) {
+      const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
+      if (profile?.role === "owner") window.location.href = "/owner";
+      else if (profile?.role === "seller") window.location.href = "/seller";
+      else window.location.href = "/customer";
+      return;
     }
 
     setLoading(false);
@@ -38,7 +39,7 @@ export default function LoginPage() {
     setMessage("");
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: "https://zas-mart-marketplace.vercel.app/login",
+      redirectTo: "https://zas-mart-marketplace.vercel.app/reset-password",
     });
 
     setMessage(
