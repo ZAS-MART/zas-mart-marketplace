@@ -66,6 +66,7 @@ export default function SignupPage() {
           <label>Full Name</label>
           <input
             type="text"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -75,6 +76,7 @@ export default function SignupPage() {
           <label>Email</label>
           <input
             type="email"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -84,9 +86,10 @@ export default function SignupPage() {
           <label>Password</label>
           <input
             type="password"
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            minLength={6}
+            minLength={8}
             required
             style={{ width: "100%", padding: "12px", margin: "10px 0 20px" }}
           />
