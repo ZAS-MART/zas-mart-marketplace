@@ -62,7 +62,8 @@ export default function SellerPage() {
         marginTop: 15
       }}>
         <h3>My Products</h3>
-        <p>No products added yet.</p>
+        <p>Submit products after your store is approved.</p>
+        <a href="/seller/products">Add / Manage Products</a>
       </div>
 
       <div style={{
@@ -72,7 +73,7 @@ export default function SellerPage() {
         marginTop: 15
       }}>
         <h3>My Orders</h3>
-        <p>No orders yet.</p>
+        <a href="/seller/orders">View Seller Orders</a>
       </div>
 
       <div style={{
@@ -82,7 +83,8 @@ export default function SellerPage() {
         marginTop: 15
       }}>
         <h3>Store Management</h3>
-        <p>Manage your store here.</p>
+        <p>Apply for a store and check approval status.</p>
+        <a href="/seller/store">Open Seller Store</a>
       </div>
 
       <button
