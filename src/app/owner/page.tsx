@@ -48,7 +48,7 @@ export default function OwnerDashboard() {
 
   async function approveStore(id: string) {
     setBusy(id); setMessage("");
-    const { error } = await supabase.from("stores").update({ is_approved: true }).eq("id", id);
+    const { error } = await supabase.rpc("owner_approve_store", { p_store_id: id });
     if (error) setMessage(error.message);
     else { setMessage("Store approved."); await loadQueue(); }
     setBusy("");
@@ -56,7 +56,7 @@ export default function OwnerDashboard() {
 
   async function approveProduct(id: string) {
     setBusy(id); setMessage("");
-    const { error } = await supabase.from("products").update({ status: "active" }).eq("id", id);
+    const { error } = await supabase.rpc("owner_approve_product", { p_product_id: id });
     if (error) setMessage(error.message);
     else { setMessage("Product approved and published."); await loadQueue(); }
     setBusy("");
