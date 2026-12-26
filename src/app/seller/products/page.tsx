@@ -72,9 +72,11 @@ export default function AddProductPage() {
     }
 
     let imageUrls: string[] = [];
+    let uploadedObjectPath: string | null = null;
     if (photo) {
       const safeName = photo.name.toLowerCase().replace(/[^a-z0-9.-]/g, "-");
       const objectPath = user.id + "/" + Date.now() + "-" + safeName;
+      uploadedObjectPath = objectPath;
       const { error: uploadError } = await supabase.storage.from("product-images").upload(objectPath, photo, { contentType: photo.type, upsert: false });
       if (uploadError) {
         setMessage("Image upload failed: " + uploadError.message);
@@ -97,10 +99,7 @@ export default function AddProductPage() {
       status: "pending",
     });
     if (error) {
-      if (photo) {
-        const safeName = photo.name.toLowerCase().replace(/[^a-z0-9.-]/g, "-");
-        await supabase.storage.from("product-images").remove([user.id + "/" + Date.now() + "-" + safeName]);
-      }
+      if (uploadedObjectPath) await supabase.storage.from("product-images").remove([uploadedObjectPath]);
       setMessage(error.message);
     } else {
       setMessage("Product submitted for Owner review. It will appear publicly after approval.");
