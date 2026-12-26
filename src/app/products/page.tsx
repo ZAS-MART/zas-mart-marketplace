@@ -85,6 +85,14 @@ export default function ProductsPage() {
               <p style={{ color: "#123c2c", fontWeight: 700 }}>{Number(product.price).toFixed(2)} {product.currency}</p>
               <p>{product.description || "No description provided."}</p>
               <small>{product.stores?.name || "ZAS MART Seller"} · {product.stock_quantity > 0 ? "In stock" : "Out of stock"}</small>
+              <button onClick={() => {
+                const existing = JSON.parse(localStorage.getItem("zas-mart-cart") || "[]");
+                const found = existing.find((item: { product_id: string }) => item.product_id === product.id);
+                if (found) found.quantity += 1;
+                else existing.push({ product_id: product.id, quantity: 1 });
+                localStorage.setItem("zas-mart-cart", JSON.stringify(existing));
+                window.location.href = "/cart";
+              }} style={{ width: "100%", padding: 11, marginTop: 12, border: 0, borderRadius: 7, background: "#123c2c", color: "white" }}>Add to Cart</button>
             </article>
           ))}
         </section>
