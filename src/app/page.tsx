@@ -8,6 +8,8 @@ export default function Home() {
           <a href="/">Home</a>
           <a href="#categories">Categories</a>
           <a href="/products">Products</a>
+          <a href="/login">Login</a>
+          <a href="/signup">Create Account</a>
         </nav>
       </header>
 
