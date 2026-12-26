@@ -39,7 +39,7 @@ export default function LoginPage() {
     setMessage("");
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: "https://zas-mart-marketplace.vercel.app/reset-password",
+      redirectTo: `${window.location.origin}/reset-password`,
     });
 
     setMessage(
