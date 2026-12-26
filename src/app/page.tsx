@@ -7,7 +7,7 @@ export default function Home() {
         <nav>
           <a href="/">Home</a>
           <a href="#categories">Categories</a>
-          <a href="#products">Products</a>
+          <a href="/products">Products</a>
         </nav>
       </header>
 
@@ -32,7 +32,7 @@ export default function Home() {
 
       <section id="products" className="section">
         <h2>Featured Products</h2>
-        <p>Products are coming soon.</p>
+        <p>Explore products from Bangladesh and Malaysia.</p><a className="shop-button" href="/products">Browse All Products</a>
       </section>
 
       <footer>
